@@ -1,0 +1,15 @@
+
+# FROM imageName:tag
+# FROM node:26-alpine
+FROM node:26-alpine
+
+# Copy all from the root of the repo into the pwd of the image itself
+COPY . .
+
+# Run this command and move on to the next command or layer to configure 
+RUN npm install 
+
+# CMD should be the last thing in your Dockerfile
+CMD ["npm", "start"]
+
+
