@@ -18,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/AlexStormwood/jan25-t2p3w1-docker-intro/issues"
   },
-  "homepage": "https://github.com/AlexStormwood/jan25-t2p3w1-docker-intro#readme"
+  "homepage": "https://github.com/AlexStormwood/jan25-t2p3w1-docker-intro#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
 }

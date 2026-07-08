@@ -1,0 +1,15 @@
+name: "Definitely Not An Elephant"
+services:
+  backend:
+    build: .
+    container_name: "not-elephant-api"
+    ports:
+      # hostPort:imagePort
+      - 3000:3000
+
+  database:
+    image: mongo
+    # backend service can connect to this on "mongodb://mongodb_container:27017/some_database_name"
+    container_name: "mongodb_container"
+    volumes:
+      - ./mongo-data:/data/db

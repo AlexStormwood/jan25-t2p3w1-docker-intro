@@ -9,6 +9,9 @@ COPY . .
 # Run this command and move on to the next command or layer to configure 
 RUN npm install 
 
+# Make sure the port that the server is expecting to use is exposed!
+EXPOSE 3000
+
 # CMD should be the last thing in your Dockerfile
 CMD ["npm", "start"]
 
