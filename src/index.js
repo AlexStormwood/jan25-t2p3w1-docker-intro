@@ -10,6 +10,11 @@ app.get("/", (request, response) => {
     });
 });
 
+app.get("/health", (request, response) => {
+    // Super short and simple route for healthcheck to easily process
+    response.status(200).json({"status":"ok"});
+});
+
 
 app.listen(3000, () => {
     console.log("Server is running!");

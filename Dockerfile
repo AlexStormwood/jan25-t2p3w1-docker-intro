@@ -9,6 +9,9 @@ COPY . .
 # Run this command and move on to the next command or layer to configure 
 RUN npm install 
 
+# Add curl so that healthcheck can use it
+RUN apk --no-cache add curl
+
 # Make sure the port that the server is expecting to use is exposed!
 EXPOSE 3000
 

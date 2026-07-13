@@ -6,6 +6,26 @@ services:
     ports:
       # hostPort:imagePort
       - 3000:3000
+    healthcheck:
+      # Alternative to curl is wget, we could do healthcheck from Dockerfile like this:
+      # CMD wget -q -O /dev/null http://127.0.0.1:3000/healthz || exit 1
+      test: [
+        "CMD", 
+        "curl", 
+        # -f for fail on status code 400 or higher
+        # -s for silent progress on the fetch request to keep healthcheck terminal tidy
+        # -S will still show the error even when "-s" is making the terminal silent
+        "-fsS",
+        # -w for custom output formatting to make healthcheck output useful!
+        "-w",
+        "\nhttpStatus=%{http_code} duration=%{time_total}s \n",
+        "http://localhost:3000/health"
+      ]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+      start_interval: 10s
 
   database:
     image: mongo
