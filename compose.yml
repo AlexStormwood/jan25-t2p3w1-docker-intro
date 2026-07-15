@@ -1,11 +1,12 @@
 name: "Definitely Not An Elephant"
 services:
   backend:
+    profiles: ["base"]
     build:
       context: .
       args:
         - PORT=${PORT:-3000}
-    container_name: "not-elephant-api"
+    
     ports:
       # hostPort:imagePort
       # ${.env value for Compose stack}
@@ -40,6 +41,23 @@ services:
       retries: 3
       start_period: 10s
       start_interval: 10s
+    secrets:
+      - jwt_secret_key
+
+  backend-dev:
+    extends: backend
+    profiles: ["dev"]
+    container_name: "not-elephant-api-dev"
+
+  backend-test:
+    extends: backend
+    profiles: ["test"]
+    container_name: "not-elephant-api-test"
+
+  backend-production:
+    extends: backend
+    profiles: ["production"]
+    container_name: "not-elephant-api-production"
 
   database:
     image: mongo
@@ -47,3 +65,9 @@ services:
     container_name: "mongodb_container"
     volumes:
       - ./mongo-data:/data/db
+
+
+
+secrets:
+  jwt_secret_key:
+    file: ./some_jwt_secret_file.txt
