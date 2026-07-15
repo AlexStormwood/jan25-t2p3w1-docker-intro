@@ -1,11 +1,25 @@
 name: "Definitely Not An Elephant"
 services:
   backend:
-    build: .
+    build:
+      context: .
+      args:
+        - PORT=${PORT:-3000}
     container_name: "not-elephant-api"
     ports:
       # hostPort:imagePort
-      - 3000:3000
+      # ${.env value for Compose stack}
+      - ${PORT:-3000}:${PORT:-3000}
+      - 3001:3000
+    # File of environment variables to pass into the NodeJS app
+    # these are NOT used by this Compose stack, but passed along instead!
+    env_file: 
+      - ./docker.env
+    environment:
+      - NODE_ENV:production
+      - DEBUG_MODE:somevalue
+      - DISCORD_OAUTH_KEY1:aljkbhaslkbhal
+      - DISCORD_OAUTH_RECEIVERKEY:alskjnalvkadshv
     healthcheck:
       # Alternative to curl is wget, we could do healthcheck from Dockerfile like this:
       # CMD wget -q -O /dev/null http://127.0.0.1:3000/healthz || exit 1

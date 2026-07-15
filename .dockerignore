@@ -1,0 +1,8 @@
+.env
+.env.docker
+node_modules/
+mongo-data/
+.gitignore
+compose.yml
+Dockerfile
+README.md
